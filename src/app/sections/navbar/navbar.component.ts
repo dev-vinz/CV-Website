@@ -69,7 +69,14 @@ export class NavbarComponent implements AfterContentInit {
 
   public ngAfterContentInit(): void {
     this._scrollSpy.start({
-      fragments: ['home', 'about', 'projects', 'training', 'contact'],
+      fragments: [
+        'home',
+        'about',
+        'experience',
+        'projects',
+        'training',
+        'contact',
+      ],
     });
   }
 

@@ -1,14 +1,15 @@
 .vj-card {
   padding: 1rem;
 
-  background-color: var(--vj-secondary-bg);
+  background-color: var(--vj-surface-bg);
 
   border-radius: 10px;
 
   .vj-icon {
-    display: grid;
+    display: flex;
 
-    place-items: center;
+    align-items: center;
+    justify-content: center;
 
     width: 100%;
     height: 150px;
@@ -16,8 +17,10 @@
     margin-bottom: 1rem;
 
     img {
-      width: 50%;
+      max-width: 50%;
       max-height: 100%;
+
+      object-fit: contain;
     }
   }
 

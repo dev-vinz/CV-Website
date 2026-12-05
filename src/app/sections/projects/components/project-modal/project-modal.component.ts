@@ -3,7 +3,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgIcon } from '@ng-icons/core';
 
-import { Project } from '../../../../models/project.model';
+import { Project, projectImageUrl } from '../../../../models/project.model';
 
 @Component({
   selector: 'app-project-modal',
@@ -24,8 +24,7 @@ export class ProjectModalComponent {
     technicalStack: '',
   });
 
-  public readonly imageUrl = computed<string>(
-    () =>
-      `images/projects/${this.project().title.replace(/ /g, '-').toLowerCase()}.webp`,
+  public readonly imageUrl = computed<string>(() =>
+    projectImageUrl(this.project().title),
   );
 }

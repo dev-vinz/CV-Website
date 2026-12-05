@@ -1,0 +1,28 @@
+<div class="vj-timeline-content">
+  <div class="vj-content">
+    <div class="vj-year">
+      <ng-icon [name]="icon()" size="1.5rem" />
+      <span>{{ year() }}</span>
+    </div>
+    <h3>{{ title() }}</h3>
+    @if (company(); as company) {
+      <p class="vj-company">
+        <ng-icon name="faSolidBuilding" size="1.1rem" />
+        @if (companyUrl(); as companyUrl) {
+          <a [href]="companyUrl" target="_blank" rel="noopener">{{
+            company
+          }}</a>
+        } @else {
+          <span>{{ company }}</span>
+        }
+      </p>
+    }
+    <p class="vj-location">
+      <ng-icon name="faSolidMapPin" size="1.1rem" />
+      <span>{{ location() }}</span>
+    </p>
+    <p class="vj-description">
+      {{ description() }}
+    </p>
+  </div>
+</div>

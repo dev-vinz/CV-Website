@@ -24,6 +24,15 @@
         <li class="vj-nav-item">
           <button
             class="vj-nav-link"
+            [class.vj-active]="isActive('experience')"
+            (click)="scrollTo('experience')"
+          >
+            {{ 'n.experience' | transloco }}
+          </button>
+        </li>
+        <li class="vj-nav-item">
+          <button
+            class="vj-nav-link"
             [class.vj-active]="isActive('projects')"
             (click)="scrollTo('projects')"
           >

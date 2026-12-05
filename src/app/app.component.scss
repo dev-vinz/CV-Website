@@ -21,3 +21,17 @@
     transform: scale(0);
   }
 }
+
+main > .vj-card {
+  background-color: var(--vj-section-bg);
+
+  &:nth-last-child(odd) {
+    --vj-section-bg: var(--vj-body-bg);
+    --vj-surface-bg: var(--vj-secondary-bg);
+  }
+
+  &:nth-last-child(even) {
+    --vj-section-bg: var(--vj-secondary-bg);
+    --vj-surface-bg: var(--vj-body-bg);
+  }
+}

@@ -1,34 +1,42 @@
 <app-navbar (mobileMenuOpened)="mobileMenuOpened.set($event)" />
 
-<app-home
-  id="home"
-  class="vj-card my-0 py-0"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
-/>
+<main>
+  <app-home
+    id="home"
+    class="vj-card my-0 py-0"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-about
-  id="about"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
-/>
+  <app-about
+    id="about"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-projects
-  id="projects"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
-/>
+  <app-experience
+    id="experience"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-training
-  id="training"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
-/>
+  <app-projects
+    id="projects"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-contact
-  id="contact"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
-/>
+  <app-training
+    id="training"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
+
+  <app-contact
+    id="contact"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
+</main>
 
 <app-footer
   class="vj-card vj-footer"

@@ -16,6 +16,7 @@ import { FireworksComponent } from './components/fireworks/fireworks.component';
 import { SnowflakesComponent } from './components/snowflakes/snowflakes.component';
 import { AboutComponent } from './sections/about/about.component';
 import { ContactComponent } from './sections/contact/contact.component';
+import { ExperienceComponent } from './sections/experience/experience.component';
 import { FooterComponent } from './sections/footer/footer.component';
 import { HomeComponent } from './sections/home/home.component';
 import { NavbarComponent } from './sections/navbar/navbar.component';
@@ -32,6 +33,7 @@ import { CoreService } from './services/core.service';
     BirthdayBallonsComponent,
     ContactComponent,
     CookiesComponent,
+    ExperienceComponent,
     FireworksComponent,
     FooterComponent,
     HomeComponent,

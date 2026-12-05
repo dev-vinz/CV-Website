@@ -12,11 +12,17 @@ export class TimelineCardComponent {
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  public readonly degree = input.required<string>();
+  public readonly company = input<string>();
+
+  public readonly companyUrl = input<string>();
 
   public readonly description = input.required<string>();
 
+  public readonly icon = input<string>('faSolidGraduationCap');
+
   public readonly location = input.required<string>();
+
+  public readonly title = input.required<string>();
 
   public readonly year = input.required<string>();
 }

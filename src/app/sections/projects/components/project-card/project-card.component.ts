@@ -3,6 +3,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NgIcon } from '@ng-icons/core';
 
+import { projectImageUrl } from '../../../../models/project.model';
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
 
 @Component({
@@ -26,9 +27,8 @@ export class ProjectCardComponent {
 
   public readonly title = input.required<string>();
 
-  public readonly imageUrl = computed<string>(
-    () =>
-      `images/projects/${this.title().replace(/ /g, '-').toLowerCase()}.webp`,
+  public readonly imageUrl = computed<string>(() =>
+    projectImageUrl(this.title()),
   );
 
   private readonly _modalService = inject(NgbModal);

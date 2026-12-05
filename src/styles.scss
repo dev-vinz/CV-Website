@@ -23,6 +23,10 @@
   --vj-primary-color: rgb(var(--vj-primary-color-rgb));
   --vj-secondary-color: rgb(var(--vj-secondary-color-rgb));
 
+  /* Section backgrounds (alternated in app.component.scss) */
+  --vj-section-bg: var(--vj-body-bg);
+  --vj-surface-bg: var(--vj-secondary-bg);
+
   /* Animate.css overrides */
   --animate-delay: 0.2s;
   --animate-duration: 0.8s;
