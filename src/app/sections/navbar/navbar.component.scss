@@ -8,7 +8,9 @@
 
   z-index: 9999;
 
-  transition: background-color 0.5s ease-in-out, padding 0.5s ease-in-out;
+  transition:
+    background-color 0.5s ease-in-out,
+    padding 0.5s ease-in-out;
 
   .vj-navbar-container {
     display: flex;
@@ -26,7 +28,7 @@
       background-color: transparent;
       border: none;
 
-      font-family: "Dancing Script", cursive;
+      font-family: 'Dancing Script', cursive;
       font-size: 1.5rem;
       font-weight: 700;
 

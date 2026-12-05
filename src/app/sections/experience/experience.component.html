@@ -1,0 +1,29 @@
+<div class="vj-experience vj-py">
+  <div class="vj-container">
+    <h2
+      class="vj-title"
+      pAnimateOnScroll
+      [once]="true"
+      enterClass="animate__animated animate__fadeInDown"
+    >
+      {{ 'e.title' | transloco }}
+    </h2>
+
+    <div
+      class="vj-timeline-box"
+      pAnimateOnScroll
+      [once]="true"
+      enterClass="animate__animated animate__fadeInUp"
+    >
+      <app-timeline-card
+        icon="faSolidBriefcase"
+        title="{{ 'e.softcom.title' | transloco }}"
+        company="Softcom Technologies SA"
+        companyUrl="https://softcom.pro/"
+        description="{{ 'e.softcom.description' | transloco }}"
+        location="{{ 'e.softcom.location' | transloco }}"
+        year="02.2025 - {{ 'e.present' | transloco }}"
+      />
+    </div>
+  </div>
+</div>

@@ -1,10 +1,12 @@
 <footer>
   <div class="vj-bubbles">
-    <div *ngFor="let style of bubbles" class="vj-bubble" [style]="style"></div>
+    @for (style of bubbles; track style) {
+      <div class="vj-bubble" [style]="style"></div>
+    }
   </div>
   <div class="vj-content">
     {{ copyright }} &copy; Copyright, Vincent Jeannin. <br />
-    {{ "footer" | transloco }}
+    {{ 'footer' | transloco }}
   </div>
 </footer>
 

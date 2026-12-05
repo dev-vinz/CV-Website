@@ -1,9 +1,10 @@
-import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-
-import { MessageBuilder, Webhook } from 'webhook-discord';
+import { Observable } from 'rxjs';
 
 import { environment } from '../environments/environment';
+import { DiscordMessage } from '../models/discord-message.model';
 
 import moment from 'moment';
 import 'moment-timezone';
@@ -23,13 +24,31 @@ export class CoreService {
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+  public readonly isCookiesAccepted = computed<boolean>(() =>
+    this._isCookiesAccepted(),
+  );
+
+  public readonly preferredLanguage = computed<string>(() =>
+    this._preferredLanguage(),
+  );
+
+  private readonly _http = inject(HttpClient);
+  private readonly _translocoService = inject(TranslocoService);
+
   private readonly _timezone: string = moment.tz.guess();
 
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+  private readonly _isCookiesAccepted = signal<boolean>(
+    localStorage.getItem(this._COOKIE_KEY) === 'true',
+  );
 
-  constructor(private readonly _translocoService: TranslocoService) {}
+  private readonly _preferredLanguage = signal<string>(
+    localStorage.getItem(this._LANG_COOKIE_KEY) ||
+      this._translocoService.getDefaultLang(),
+  );
+
+  private readonly _today: moment.Moment = moment()
+    .tz(this._timezone)
+    .startOf('day');
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
@@ -37,12 +56,16 @@ export class CoreService {
 
   public acceptCookies(): void {
     localStorage.setItem(this._COOKIE_KEY, 'true');
+    this._isCookiesAccepted.set(true);
   }
 
-  public async logToDiscordWebhook(message: MessageBuilder): Promise<void> {
-    const webhook = new Webhook(environment.discordWebhookUrl);
+  public logToDiscordWebhook(message: DiscordMessage): Observable<void> {
+    return this._http.post<void>(environment.discordWebhookUrl, message);
+  }
 
-    await webhook.send(message);
+  public setPreferredLanguage(preferredLanguage: string): void {
+    localStorage.setItem(this._LANG_COOKIE_KEY, preferredLanguage);
+    this._preferredLanguage.set(preferredLanguage);
   }
 
   /* * * * * * * * * * * * * * * *\
@@ -50,45 +73,39 @@ export class CoreService {
   \* * * * * * * * * * * * * * * */
 
   public get birthdayDate(): moment.Moment {
-    return environment.birthdayDate.tz(this._timezone).startOf('day');
+    return this._toLocalDay(environment.birthdayDate);
   }
 
   public get christmasEndDate(): moment.Moment {
-    return environment.christmasEndDate.tz(this._timezone).startOf('day');
+    return this._toLocalDay(environment.christmasEndDate);
   }
 
   public get christmasStartDate(): moment.Moment {
-    return environment.christmasStartDate.tz(this._timezone).startOf('day');
+    return this._toLocalDay(environment.christmasStartDate);
   }
 
-  public get isCookiesAccepted(): boolean {
-    return localStorage.getItem(this._COOKIE_KEY) === 'true';
-  }
+  public get isBirthday(): boolean {
+    const birthday = this.birthdayDate;
 
-  public get newYearDate(): moment.Moment {
-    return environment.newYearDate.tz(this._timezone).startOf('day');
-  }
-
-  public get now(): moment.Moment {
-    return moment().tz(this._timezone);
-  }
-
-  public get preferredLanguage(): string {
     return (
-      localStorage.getItem(this._LANG_COOKIE_KEY) ||
-      this._translocoService.getDefaultLang()
+      this._today.date() === birthday.date() &&
+      this._today.month() === birthday.month()
     );
   }
 
-  public get today(): moment.Moment {
-    return this.now.startOf('day');
+  public get newYearDate(): moment.Moment {
+    return this._toLocalDay(environment.newYearDate);
   }
 
-  /* * * * * * * * * * * * * * * *\
-  |*           SETTERS           *|
-  \* * * * * * * * * * * * * * * */
+  public get today(): moment.Moment {
+    return this._today;
+  }
 
-  public set preferredLanguage(preferredLanguage: string) {
-    localStorage.setItem(this._LANG_COOKIE_KEY, preferredLanguage);
+  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
+  |*                           PRIVATE                           *|
+  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+  private _toLocalDay(date: moment.Moment): moment.Moment {
+    return date.clone().tz(this._timezone).startOf('day');
   }
 }

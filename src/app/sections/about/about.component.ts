@@ -1,5 +1,8 @@
-import { Component } from '@angular/core';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { Component, inject, signal } from '@angular/core';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
+import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap/collapse';
+import { NgIcon } from '@ng-icons/core';
+import { AnimateOnScroll } from 'primeng/animateonscroll';
 
 import { CoreService } from '../../services/core.service';
 
@@ -8,26 +11,23 @@ import { CoreService } from '../../services/core.service';
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
   providers: [provideTranslocoScope({ scope: 'about', alias: 'a' })],
+  imports: [AnimateOnScroll, NgbCollapse, NgIcon, TranslocoPipe],
 })
 export class AboutComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private _isCollapsed: boolean = true;
+  public readonly isCollapsed = signal<boolean>(true);
 
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  constructor(private readonly _coreService: CoreService) {}
+  private readonly _coreService = inject(CoreService);
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
   public toggleMore(): void {
-    this._isCollapsed = !this._isCollapsed;
+    this.isCollapsed.update((isCollapsed) => !isCollapsed);
   }
 
   /* * * * * * * * * * * * * * * *\
@@ -39,28 +39,13 @@ export class AboutComponent {
   }
 
   public get currentAge(): number {
-    const now = this._coreService.today;
-    return now.diff(this._coreService.birthdayDate, 'years');
-  }
-
-  public get isBirthday(): boolean {
-    const birthday = this._coreService.birthdayDate;
-    const today = this._coreService.today;
-
-    return (
-      today.date() === birthday.date() && today.month() === birthday.month()
+    return this._coreService.today.diff(
+      this._coreService.birthdayDate,
+      'years',
     );
   }
 
-  public get isCollapsed(): boolean {
-    return this._isCollapsed;
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           SETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public set isCollapsed(isCollapsed: boolean) {
-    this._isCollapsed = isCollapsed;
+  public get isBirthday(): boolean {
+    return this._coreService.isBirthday;
   }
 }

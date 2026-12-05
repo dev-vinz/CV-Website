@@ -1,44 +1,60 @@
-<app-navbar (mobileMenuOpened)="mobileMenuOpened = $event"></app-navbar>
+<app-navbar (mobileMenuOpened)="mobileMenuOpened.set($event)" />
 
-<app-home
-  id="home"
-  class="vj-card my-0 py-0"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-home>
+<main>
+  <app-home
+    id="home"
+    class="vj-card my-0 py-0"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-about
-  id="about"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-about>
+  <app-about
+    id="about"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-projects
-  id="projects"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-projects>
+  <app-experience
+    id="experience"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-training
-  id="training"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-training>
+  <app-projects
+    id="projects"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
 
-<app-contact
-  id="contact"
-  class="vj-card"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-contact>
+  <app-training
+    id="training"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
+
+  <app-contact
+    id="contact"
+    class="vj-card"
+    [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+  />
+</main>
 
 <app-footer
   class="vj-card vj-footer"
-  [class.vj-mobile-menu-opened]="mobileMenuOpened"
-></app-footer>
+  [class.vj-mobile-menu-opened]="mobileMenuOpened()"
+/>
 
 <!-- TOOL COMPONENTS -->
-<app-cookies *ngIf="!isCookiesAccepted"></app-cookies>
+@if (!isCookiesAccepted()) {
+  <app-cookies />
+}
 
 <!-- ANIMATION COMPONENTS -->
-<app-birthday-ballons *ngIf="isBirthday"></app-birthday-ballons>
-<app-fireworks *ngIf="isNewYear"></app-fireworks>
-<app-snowflakes *ngIf="isChristmas"></app-snowflakes>
+@if (isBirthday) {
+  <app-birthday-ballons />
+}
+@if (isNewYear) {
+  <app-fireworks />
+}
+@if (isChristmas) {
+  <app-snowflakes />
+}

@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-birthday-ballons',
   templateUrl: './birthday-ballons.component.html',
   styleUrl: './birthday-ballons.component.scss',
 })
-export class BirthdayBallonsComponent implements OnInit {
+export class BirthdayBallonsComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          CONSTANTS                          *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -16,29 +16,10 @@ export class BirthdayBallonsComponent implements OnInit {
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private readonly _ballons: string[] = [];
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  public ngOnInit(): void {
-    for (let i = 0; i < this.NB_BALLOONS; i++) {
-      this._ballons.push(this._randomStyle);
-    }
-  }
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                           PUBLIC                            *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get balloons(): string[] {
-    return this._ballons;
-  }
+  public readonly balloons: string[] = Array.from(
+    { length: this.NB_BALLOONS },
+    () => this._randomStyle,
+  );
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PRIVATE                           *|

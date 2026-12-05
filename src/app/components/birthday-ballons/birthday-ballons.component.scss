@@ -31,7 +31,7 @@
     z-index: 99999;
 
     &::before {
-      content: "";
+      content: '';
 
       position: absolute;
 
@@ -51,7 +51,7 @@
     }
 
     &::after {
-      content: "▲";
+      content: '▲';
 
       position: absolute;
 

@@ -31,7 +31,7 @@
     position: relative;
 
     &::after {
-      content: "*";
+      content: '*';
 
       position: absolute;
 
@@ -43,12 +43,12 @@
   }
 
   .form-control {
-    background-color: var(--vj-secondary-bg);
-    border: 1px solid var(--vj-secondary-bg);
+    background-color: var(--vj-surface-bg);
+    border: 1px solid var(--vj-surface-bg);
     color: rgba(var(--vj-color-rgb), 0.8);
 
     &:focus {
-      background-color: var(--vj-secondary-bg);
+      background-color: var(--vj-surface-bg);
       border-color: var(--vj-primary-color);
       box-shadow: none;
     }

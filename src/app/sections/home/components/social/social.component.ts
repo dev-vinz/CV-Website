@@ -1,18 +1,18 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { NgIcon } from '@ng-icons/core';
 
 @Component({
   selector: 'app-social',
   templateUrl: './social.component.html',
   styleUrl: './social.component.scss',
+  imports: [NgIcon],
 })
 export class SocialComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  @Input()
-  public faIcon: string = '';
+  public readonly faIcon = input.required<string>();
 
-  @Input()
-  public url: string = '';
+  public readonly url = input.required<string>();
 }

@@ -4,6 +4,7 @@
       <div
         class="col-md-6"
         pAnimateOnScroll
+        [once]="true"
         enterClass="animate__animated animate__fadeInLeft"
       >
         <div class="vj-img-box">
@@ -20,24 +21,27 @@
           <h2
             class="vj-title"
             pAnimateOnScroll
+            [once]="true"
             enterClass="animate__animated animate__fadeInDown"
           >
-            {{ "a.title" | transloco }}
+            {{ 'a.title' | transloco }}
           </h2>
           <p
             class="vj-description"
             pAnimateOnScroll
+            [once]="true"
             enterClass="animate__animated animate__fadeInUp"
           >
-            {{ "a.description" | transloco }}
+            {{ 'a.description' | transloco }}
           </p>
           <button
             class="vj-btn"
             pAnimateOnScroll
+            [once]="true"
             enterClass="animate__animated animate__fadeInUp"
             (click)="toggleMore()"
           >
-            {{ (isCollapsed ? "a.read-more" : "a.read-less") | transloco }}
+            {{ (isCollapsed() ? 'a.read-more' : 'a.read-less') | transloco }}
           </button>
         </div>
       </div>
@@ -46,90 +50,90 @@
     <div class="vj-more" [(ngbCollapse)]="isCollapsed">
       <div class="vj-informations mb-3">
         <h3 class="vj-more-title">
-          {{ "a.informations.title" | transloco }}
+          {{ 'a.informations.title' | transloco }}
         </h3>
         <div class="row">
           <div
             class="col col-12 col-sm-6 col-lg-3 mb-3"
             [class.vj-active]="isBirthday"
           >
-            <ng-icon name="faSolidCakeCandles" size="1.5rem"></ng-icon>
+            <ng-icon name="faSolidCakeCandles" size="1.5rem" />
             {{ birthdayDate }} ({{ currentAge }}
-            {{ "a.informations.old" | transloco }})
+            {{ 'a.informations.old' | transloco }})
           </div>
           <div class="col col-12 col-sm-6 col-lg-3 mb-3">
-            <ng-icon name="faSolidFlag" size="1.5rem"></ng-icon>
-            {{ "a.informations.swiss-nationality" | transloco }}
+            <ng-icon name="faSolidFlag" size="1.5rem" />
+            {{ 'a.informations.swiss-nationality' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-3 mb-3">
-            <ng-icon name="faSolidHouseChimney" size="1.5rem"></ng-icon>
+            <ng-icon name="faSolidHouseChimney" size="1.5rem" />
             2022 Bevaix, NE
           </div>
           <div class="col col-12 col-sm-6 col-lg-3 mb-3">
-            <ng-icon name="faSolidAddressCard" size="1.5rem"></ng-icon>
-            {{ "a.informations.licenses" | transloco }}
+            <ng-icon name="faSolidAddressCard" size="1.5rem" />
+            {{ 'a.informations.licenses' | transloco }}
           </div>
         </div>
       </div>
       <div class="vj-personality mb-3">
         <h3 class="vj-more-title">
-          {{ "a.personality.title" | transloco }}
+          {{ 'a.personality.title' | transloco }}
         </h3>
         <div class="row">
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidBinoculars" size="1.5rem"></ng-icon>
-            {{ "a.personality.curious" | transloco }}
+            <ng-icon name="faSolidBinoculars" size="1.5rem" />
+            {{ 'a.personality.curious' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidUserSecret" size="1.5rem"></ng-icon>
-            {{ "a.personality.discret" | transloco }}
+            <ng-icon name="faSolidUserSecret" size="1.5rem" />
+            {{ 'a.personality.discret' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidHandshake" size="1.5rem"></ng-icon>
-            {{ "a.personality.team-player" | transloco }}
+            <ng-icon name="faSolidHandshake" size="1.5rem" />
+            {{ 'a.personality.team-player' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidBrain" size="1.5rem"></ng-icon>
-            {{ "a.personality.creative" | transloco }}
+            <ng-icon name="faSolidBrain" size="1.5rem" />
+            {{ 'a.personality.creative' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidUsersRays" size="1.5rem"></ng-icon>
-            {{ "a.personality.open-minded" | transloco }}
+            <ng-icon name="faSolidUsersRays" size="1.5rem" />
+            {{ 'a.personality.open-minded' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidBullseye" size="1.5rem"></ng-icon>
-            {{ "a.personality.ambitious" | transloco }}
+            <ng-icon name="faSolidBullseye" size="1.5rem" />
+            {{ 'a.personality.ambitious' | transloco }}
           </div>
         </div>
       </div>
       <div class="vj-hobbies">
         <h3 class="vj-more-title">
-          {{ "a.hobbies.title" | transloco }}
+          {{ 'a.hobbies.title' | transloco }}
         </h3>
         <div class="row">
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidMotorcycle" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.motorcycle-riding" | transloco }}
+            <ng-icon name="faSolidMotorcycle" size="1.5rem" />
+            {{ 'a.hobbies.motorcycle-riding' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidMountain" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.bloc-climbing" | transloco }}
+            <ng-icon name="faSolidMountain" size="1.5rem" />
+            {{ 'a.hobbies.bloc-climbing' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidPersonSwimming" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.swimming" | transloco }}
+            <ng-icon name="faSolidPersonSwimming" size="1.5rem" />
+            {{ 'a.hobbies.swimming' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidMusic" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.play-piano" | transloco }}
+            <ng-icon name="faSolidMusic" size="1.5rem" />
+            {{ 'a.hobbies.play-piano' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidPersonSnowboarding" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.snowboarding" | transloco }}
+            <ng-icon name="faSolidPersonSnowboarding" size="1.5rem" />
+            {{ 'a.hobbies.snowboarding' | transloco }}
           </div>
           <div class="col col-12 col-sm-6 col-lg-4 mb-3">
-            <ng-icon name="faSolidLaptopCode" size="1.5rem"></ng-icon>
-            {{ "a.hobbies.coding" | transloco }}
+            <ng-icon name="faSolidLaptopCode" size="1.5rem" />
+            {{ 'a.hobbies.coding' | transloco }}
           </div>
         </div>
       </div>
