@@ -1,29 +1,88 @@
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  computed,
+  DOCUMENT,
+  effect,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { fromEvent, map } from 'rxjs';
 
+import { BirthdayBallonsComponent } from './components/birthday-ballons/birthday-ballons.component';
+import { CookiesComponent } from './components/cookies/cookies.component';
+import { FireworksComponent } from './components/fireworks/fireworks.component';
+import { SnowflakesComponent } from './components/snowflakes/snowflakes.component';
+import { AboutComponent } from './sections/about/about.component';
+import { ContactComponent } from './sections/contact/contact.component';
+import { FooterComponent } from './sections/footer/footer.component';
+import { HomeComponent } from './sections/home/home.component';
+import { NavbarComponent } from './sections/navbar/navbar.component';
+import { ProjectsComponent } from './sections/projects/projects.component';
+import { TrainingComponent } from './sections/training/training.component';
 import { CoreService } from './services/core.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  imports: [
+    AboutComponent,
+    BirthdayBallonsComponent,
+    ContactComponent,
+    CookiesComponent,
+    FireworksComponent,
+    FooterComponent,
+    HomeComponent,
+    NavbarComponent,
+    ProjectsComponent,
+    SnowflakesComponent,
+    TrainingComponent,
+  ],
 })
 export class AppComponent implements OnInit {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private _mobileMenuOpened: boolean = false;
+  public readonly isCookiesAccepted = computed<boolean>(() =>
+    this._coreService.isCookiesAccepted(),
+  );
+
+  public readonly mobileMenuOpened = signal<boolean>(false);
+
+  private readonly _coreService = inject(CoreService);
+  private readonly _document = inject(DOCUMENT);
+
+  private readonly _darkModeQuery = window.matchMedia(
+    '(prefers-color-scheme: dark)',
+  );
+
+  private readonly _isDarkMode = toSignal(
+    fromEvent<MediaQueryListEvent>(this._darkModeQuery, 'change').pipe(
+      map((event) => event.matches),
+    ),
+    { initialValue: this._darkModeQuery.matches },
+  );
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                        CONSTRUCTORS                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  constructor(private readonly _coreService: CoreService) {}
+  constructor() {
+    effect(() => {
+      this._document
+        .querySelector('#favicon')
+        ?.setAttribute(
+          'href',
+          this._isDarkMode() ? 'darkicon.ico' : 'lighticon.ico',
+        );
+    });
+  }
 
   public ngOnInit(): void {
     window.scrollTo(0, 0);
-
-    this._changeFavicon();
   }
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
@@ -35,64 +94,19 @@ export class AppComponent implements OnInit {
   \* * * * * * * * * * * * * * * */
 
   public get isBirthday(): boolean {
-    const birthday = this._coreService.birthdayDate;
-    const today = this._coreService.today;
-
-    return (
-      today.date() === birthday.date() && today.month() === birthday.month()
-    );
-  }
-
-  public get isCookiesAccepted(): boolean {
-    return this._coreService.isCookiesAccepted;
+    return this._coreService.isBirthday;
   }
 
   public get isChristmas(): boolean {
-    const christmasStart = this._coreService.christmasStartDate;
-    const christmasEnd = this._coreService.christmasEndDate;
-
-    const today = this._coreService.today;
-
-    return today.isBetween(christmasStart, christmasEnd, 'day', '[]');
+    return this._coreService.today.isBetween(
+      this._coreService.christmasStartDate,
+      this._coreService.christmasEndDate,
+      'day',
+      '[]',
+    );
   }
 
   public get isNewYear(): boolean {
-    const newYear = this._coreService.newYearDate;
-    const today = this._coreService.today;
-
-    return today.isSame(newYear, 'day');
-  }
-
-  public get mobileMenuOpened(): boolean {
-    return this._mobileMenuOpened;
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           SETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public set mobileMenuOpened(mobileMenuOpened: boolean) {
-    this._mobileMenuOpened = mobileMenuOpened;
-  }
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                          LISTENERS                          *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  private _changeFavicon(): void {
-    const deviceMode = window.matchMedia('(prefers-color-scheme: dark)');
-    const favIcon = document.querySelector('#favicon');
-
-    favIcon?.setAttribute(
-      'href',
-      deviceMode.matches ? 'darkicon.ico' : 'lighticon.ico'
-    );
-
-    deviceMode.addEventListener('change', (e) => {
-      favIcon?.setAttribute(
-        'href',
-        e.matches ? 'darkicon.ico' : 'lighticon.ico'
-      );
-    });
+    return this._coreService.today.isSame(this._coreService.newYearDate, 'day');
   }
 }

@@ -2,14 +2,16 @@
   <h2
     class="vj-title"
     pAnimateOnScroll
+    [once]="true"
     enterClass="animate__animated animate__fadeInDown"
   >
-    {{ "p.title" | transloco }}
+    {{ 'p.title' | transloco }}
   </h2>
 
   <div
     class="row justify-content-center"
     pAnimateOnScroll
+    [once]="true"
     enterClass="animate__animated animate__fadeInUp"
   >
     <div class="col-sm-7 col-md-6 col-lg-4 mb-3">
@@ -19,14 +21,14 @@
         projectUrl="https://squadbustersfrance.com"
         technicalStack="{{ 'p.squadbustersfr.specs' | transloco }}"
         title="{{ 'p.squadbustersfr.title' | transloco }}"
-      ></app-project-card>
+      />
     </div>
     <div class="col-sm-7 col-md-6 col-lg-4 mb-3">
       <app-project-card
         description="{{ 'p.restaurant-gare.description' | transloco }}"
         technicalStack="{{ 'p.restaurant-gare.specs' | transloco }}"
         title="{{ 'p.restaurant-gare.title' | transloco }}"
-      ></app-project-card>
+      />
     </div>
     <div class="col-sm-7 col-md-6 col-lg-4 mb-3">
       <app-project-card
@@ -34,7 +36,7 @@
         githubUrl="https://github.com/dev-vinz/UniversMode"
         technicalStack="{{ 'p.univers-mode.specs' | transloco }}"
         title="{{ 'p.univers-mode.title' | transloco }}"
-      ></app-project-card>
+      />
     </div>
   </div>
 </div>

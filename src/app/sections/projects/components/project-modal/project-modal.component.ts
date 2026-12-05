@@ -1,48 +1,31 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgIcon } from '@ng-icons/core';
+
+import { Project } from '../../../../models/project.model';
 
 @Component({
   selector: 'app-project-modal',
   templateUrl: './project-modal.component.html',
   styleUrl: './project-modal.component.scss',
+  imports: [NgIcon, TranslocoPipe],
 })
 export class ProjectModalComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private readonly _modal: NgbActiveModal = inject(NgbActiveModal);
+  public readonly modal = inject(NgbActiveModal);
 
-  @Input()
-  public description: string = '';
+  public readonly project = signal<Project>({
+    title: '',
+    description: '',
+    technicalStack: '',
+  });
 
-  @Input()
-  public githubUrl?: string;
-
-  @Input()
-  public projectUrl?: string;
-
-  @Input()
-  public technicalStack: string = '';
-
-  @Input()
-  public title: string = '';
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                           PUBLIC                            *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get imageUrl(): string {
-    return `images/projects/${this.title
-      .replace(/ /g, '-')
-      .toLowerCase()}.webp`;
-  }
-
-  public get modal(): NgbActiveModal {
-    return this._modal;
-  }
+  public readonly imageUrl = computed<string>(
+    () =>
+      `images/projects/${this.project().title.replace(/ /g, '-').toLowerCase()}.webp`,
+  );
 }

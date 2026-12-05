@@ -1,23 +1,20 @@
 <div class="vj-card">
   <div class="vj-icon">
-    <img [src]="imageUrl" [alt]="title" />
+    <img [src]="imageUrl()" [alt]="title()" />
   </div>
-  <h4 class="vj-title">{{ title }}</h4>
+  <h4 class="vj-title">{{ title() }}</h4>
   <div class="vj-description">
-    {{ description }}
+    {{ description() }}
   </div>
   <div class="vj-buttons">
-    <a
-      *ngIf="projectUrl"
-      class="vj-btn vj-btn-primary"
-      [href]="projectUrl"
-      target="_blank"
-    >
-      <ng-icon name="faSolidArrowUpRightFromSquare" size="1.1rem"></ng-icon>
-      <span>{{ "p.website" | transloco }}</span>
-    </a>
+    @if (projectUrl(); as projectUrl) {
+      <a class="vj-btn vj-btn-primary" [href]="projectUrl" target="_blank">
+        <ng-icon name="faSolidArrowUpRightFromSquare" size="1.1rem" />
+        <span>{{ 'p.website' | transloco }}</span>
+      </a>
+    }
     <button class="vj-btn" (click)="openModal()">
-      {{ "p.read-more" | transloco }}
+      {{ 'p.read-more' | transloco }}
     </button>
   </div>
 </div>

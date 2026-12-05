@@ -1,38 +1,42 @@
-import { Component, inject, OnInit, Renderer2 } from '@angular/core';
-import { provideTranslocoScope, TranslocoService } from '@jsverse/transloco';
+import { Component, computed, inject, Renderer2 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  provideTranslocoScope,
+  TranslocoPipe,
+  TranslocoService,
+} from '@jsverse/transloco';
 import { NgbScrollSpyService } from '@ng-bootstrap/ng-bootstrap';
-import { firstValueFrom, Observable } from 'rxjs';
+import { NgxTypedJsModule } from 'ngx-typed-js';
+import { AnimateOnScroll } from 'primeng/animateonscroll';
+
+import { SocialComponent } from './components/social/social.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   providers: [provideTranslocoScope({ scope: 'home', alias: 'h' })],
+  imports: [AnimateOnScroll, NgxTypedJsModule, SocialComponent, TranslocoPipe],
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+  public readonly typedStrings = computed<string[]>(() => this._typedStrings());
+
+  private readonly _renderer = inject(Renderer2);
   private readonly _scrollSpy = inject(NgbScrollSpyService);
+  private readonly _translocoService = inject(TranslocoService);
 
-  private _typedStrings: string[] = [''];
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  constructor(
-    private readonly _renderer: Renderer2,
-    private readonly _translocoService: TranslocoService
-  ) {}
-
-  async ngOnInit(): Promise<void> {
-    await this._loadTypedStrings();
-
-    this._translocoService.langChanges$ //
-      .subscribe(async () => await this._loadTypedStrings());
-  }
+  private readonly _typedStrings = toSignal(
+    this._translocoService.selectTranslate<string[]>(
+      ['software-engineer', 'full-stack-developer', 'freelance-developer'],
+      {},
+      'home',
+    ),
+    { initialValue: [''] },
+  );
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
@@ -53,45 +57,5 @@ export class HomeComponent implements OnInit {
 
   public scrollToAbout(): void {
     this._scrollSpy.scrollTo('about');
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get typedStrings(): string[] {
-    return this._typedStrings;
-  }
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                           PRIVATE                           *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  private async _loadTypedStrings(): Promise<void> {
-    const software = await firstValueFrom(
-      this._translocoService.selectTranslate(
-        'software-engineer',
-        undefined,
-        'home'
-      )
-    );
-
-    const freelance = await firstValueFrom(
-      this._translocoService.selectTranslate(
-        'freelance-developer',
-        undefined,
-        'home'
-      )
-    );
-
-    const fullStack = await firstValueFrom(
-      this._translocoService.selectTranslate(
-        'full-stack-developer',
-        undefined,
-        'home'
-      )
-    );
-
-    this._typedStrings = [software, fullStack, freelance];
   }
 }

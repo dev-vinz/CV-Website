@@ -1,24 +1,22 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { NgIcon } from '@ng-icons/core';
 
 @Component({
   selector: 'app-timeline-card',
   templateUrl: './timeline-card.component.html',
   styleUrl: './timeline-card.component.scss',
+  imports: [NgIcon],
 })
 export class TimelineCardComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  @Input()
-  public degree: string = '';
+  public readonly degree = input.required<string>();
 
-  @Input()
-  public description: string = '';
+  public readonly description = input.required<string>();
 
-  @Input()
-  public location: string = '';
+  public readonly location = input.required<string>();
 
-  @Input()
-  public year: string = '';
+  public readonly year = input.required<string>();
 }

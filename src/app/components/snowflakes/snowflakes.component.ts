@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-snowflakes',
   templateUrl: './snowflakes.component.html',
   styleUrl: './snowflakes.component.scss',
 })
-export class SnowflakesComponent implements OnInit {
+export class SnowflakesComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          CONSTANTS                          *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -16,29 +16,10 @@ export class SnowflakesComponent implements OnInit {
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private readonly _snowflakes: string[] = [];
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  public ngOnInit(): void {
-    for (let i = 0; i < this.NB_SNOWFLAKES; i++) {
-      this._snowflakes.push(this._randomStyle);
-    }
-  }
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                           PUBLIC                            *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get snowflakes(): string[] {
-    return this._snowflakes;
-  }
+  public readonly snowflakes: string[] = Array.from(
+    { length: this.NB_SNOWFLAKES },
+    () => this._randomStyle,
+  );
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PRIVATE                           *|

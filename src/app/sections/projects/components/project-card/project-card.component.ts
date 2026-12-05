@@ -1,5 +1,7 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgIcon } from '@ng-icons/core';
 
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
 
@@ -7,28 +9,29 @@ import { ProjectModalComponent } from '../project-modal/project-modal.component'
   selector: 'app-project-card',
   templateUrl: './project-card.component.html',
   styleUrl: './project-card.component.scss',
+  imports: [NgIcon, TranslocoPipe],
 })
 export class ProjectCardComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private readonly _modalService: NgbModal = inject(NgbModal);
+  public readonly description = input.required<string>();
 
-  @Input()
-  public description: string = '';
+  public readonly githubUrl = input<string>();
 
-  @Input()
-  public githubUrl?: string;
+  public readonly projectUrl = input<string>();
 
-  @Input()
-  public projectUrl?: string;
+  public readonly technicalStack = input.required<string>();
 
-  @Input()
-  public technicalStack: string = '';
+  public readonly title = input.required<string>();
 
-  @Input()
-  public title: string = '';
+  public readonly imageUrl = computed<string>(
+    () =>
+      `images/projects/${this.title().replace(/ /g, '-').toLowerCase()}.webp`,
+  );
+
+  private readonly _modalService = inject(NgbModal);
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
@@ -39,20 +42,14 @@ export class ProjectCardComponent {
       centered: true,
     });
 
-    modalRef.componentInstance.description = this.description;
-    modalRef.componentInstance.githubUrl = this.githubUrl;
-    modalRef.componentInstance.projectUrl = this.projectUrl;
-    modalRef.componentInstance.technicalStack = this.technicalStack;
-    modalRef.componentInstance.title = this.title;
-  }
+    const modal: ProjectModalComponent = modalRef.componentInstance;
 
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get imageUrl(): string {
-    return `images/projects/${this.title
-      .replace(/ /g, '-')
-      .toLowerCase()}.webp`;
+    modal.project.set({
+      title: this.title(),
+      description: this.description(),
+      technicalStack: this.technicalStack(),
+      githubUrl: this.githubUrl(),
+      projectUrl: this.projectUrl(),
+    });
   }
 }

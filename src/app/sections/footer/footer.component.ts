@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
+  imports: [TranslocoPipe],
 })
-export class FooterComponent implements OnInit {
+export class FooterComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          CONSTANTS                          *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
@@ -17,25 +19,16 @@ export class FooterComponent implements OnInit {
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private _bubbles: string[] = [];
-
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  public ngOnInit(): void {
-    for (let i = 0; i < this.NB_BUBBLES; i++) {
-      const style = `
-          --size: ${this._randomSize}rem;
-          --distance: ${this._randomDistance}rem;
-          --position: ${this._randomPosition}%;
-          --time: ${this._randomTime}s;
-          --delay: ${this._randomDelay}s;
-        `;
-
-      this._bubbles.push(style);
-    }
-  }
+  public readonly bubbles: string[] = Array.from(
+    { length: this.NB_BUBBLES },
+    () => `
+      --size: ${this._random(2, 2)}rem;
+      --distance: ${this._random(4, 4)}rem;
+      --position: ${this._random(-2, 100)}%;
+      --time: ${this._random(2, 2)}s;
+      --delay: ${-this._random(2, 2)}s;
+    `,
+  );
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
@@ -45,45 +38,21 @@ export class FooterComponent implements OnInit {
   |*           GETTERS           *|
   \* * * * * * * * * * * * * * * */
 
-  public get bubbles(): string[] {
-    return this._bubbles;
-  }
-
   public get copyright(): string {
-    const today = new Date();
+    const currentYear = new Date().getFullYear();
 
-    if (today.getFullYear() === this.START_YEAR) {
+    if (currentYear === this.START_YEAR) {
       return `${this.START_YEAR}`;
     }
 
-    return `${this.START_YEAR}-${today.getFullYear()}`;
+    return `${this.START_YEAR}-${currentYear}`;
   }
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PRIVATE                           *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  private get _randomSize(): number {
-    return 2 + Math.random() * 2;
-  }
-
-  private get _randomDistance(): number {
-    return 4 + Math.random() * 4;
-  }
-
-  private get _randomPosition(): number {
-    return -2 + Math.random() * 100;
-  }
-
-  private get _randomTime(): number {
-    return 2 + Math.random() * 2;
-  }
-
-  private get _randomDelay(): number {
-    return -(2 + Math.random() * 2);
+  private _random(min: number, range: number): number {
+    return min + Math.random() * range;
   }
 }

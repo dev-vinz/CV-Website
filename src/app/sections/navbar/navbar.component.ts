@@ -1,21 +1,30 @@
 import {
   AfterContentInit,
   Component,
-  ElementRef,
-  EventEmitter,
-  HostListener,
+  computed,
+  DOCUMENT,
+  effect,
   inject,
-  Output,
-  ViewChild,
+  output,
+  signal,
 } from '@angular/core';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 import { NgbScrollSpyService } from '@ng-bootstrap/ng-bootstrap';
+import { NgIcon } from '@ng-icons/core';
+
+import { LangSelectorComponent } from './components/lang-selector/lang-selector.component';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
   providers: [provideTranslocoScope({ scope: 'navbar', alias: 'n' })],
+  host: {
+    '(window:resize)': 'onResize()',
+    '(window:scroll)': 'onScroll()',
+  },
+  imports: [LangSelectorComponent, NgIcon, TranslocoPipe],
 })
 export class NavbarComponent implements AfterContentInit {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
@@ -23,24 +32,40 @@ export class NavbarComponent implements AfterContentInit {
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
   private readonly HEIGHT_OFFSET: number = 150;
+  private readonly MOBILE_MAX_WIDTH: number = 767;
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+  public readonly mobileMenuOpened = output<boolean>();
+
+  public readonly isMenuOpen = signal<boolean>(false);
+
+  public readonly isScrolled = signal<boolean>(false);
+
+  public readonly menuIcon = computed<string>(() =>
+    this.isMenuOpen() ? 'faSolidX' : 'faSolidBarsStaggered',
+  );
+
+  private readonly _document = inject(DOCUMENT);
   private readonly _scrollSpy = inject(NgbScrollSpyService, { skipSelf: true });
 
-  private _isMenuOpen: boolean = false;
-
-  @Output()
-  public mobileMenuOpened: EventEmitter<boolean> = new EventEmitter();
-
-  @ViewChild('navbar')
-  private _navbar?: ElementRef<HTMLElement>;
+  private readonly _activeFragment = toSignal(this._scrollSpy.active$, {
+    initialValue: '',
+  });
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                        CONSTRUCTORS                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+  constructor() {
+    effect(() => {
+      this._document.body.style.overflow = this.isMenuOpen()
+        ? 'hidden'
+        : 'auto';
+    });
+  }
 
   public ngAfterContentInit(): void {
     this._scrollSpy.start({
@@ -53,54 +78,33 @@ export class NavbarComponent implements AfterContentInit {
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
   public isActive(fragment: string): boolean {
-    return this._scrollSpy.active === fragment;
+    return this._activeFragment() === fragment;
   }
 
   public scrollTo(fragment: string): void {
     this._scrollSpy.scrollTo(fragment);
 
-    if (this._isMenuOpen) {
+    if (this.isMenuOpen()) {
       this.toggleMenu();
     }
   }
 
   public toggleMenu(): void {
-    this._isMenuOpen = !this._isMenuOpen;
-
-    document.body.style.overflow = this._isMenuOpen ? 'hidden' : 'auto';
-
-    this.mobileMenuOpened.emit(this._isMenuOpen);
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get isMenuOpen(): boolean {
-    return this._isMenuOpen;
-  }
-
-  public get menuIcon(): string {
-    return this._isMenuOpen ? 'faSolidX' : 'faSolidBarsStaggered';
+    this.isMenuOpen.update((isMenuOpen) => !isMenuOpen);
+    this.mobileMenuOpened.emit(this.isMenuOpen());
   }
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          LISTENERS                          *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  @HostListener('window:resize', ['$event'])
-  private _onResize(_: Event): void {
-    if (window.innerWidth > 767 && this._isMenuOpen) {
+  protected onResize(): void {
+    if (window.innerWidth > this.MOBILE_MAX_WIDTH && this.isMenuOpen()) {
       this.toggleMenu();
     }
   }
 
-  @HostListener('window:scroll', ['$event'])
-  private _onScroll(_: Event): void {
-    if (window.scrollY > this.HEIGHT_OFFSET) {
-      this._navbar?.nativeElement.classList.add('vj-scrolled');
-    } else {
-      this._navbar?.nativeElement.classList.remove('vj-scrolled');
-    }
+  protected onScroll(): void {
+    this.isScrolled.set(window.scrollY > this.HEIGHT_OFFSET);
   }
 }

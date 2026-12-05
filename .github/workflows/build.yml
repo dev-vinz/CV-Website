@@ -22,7 +22,7 @@ jobs:
       - name: 🔨 Build Project
         run: |
           npm install
-          npm run build
+          npm run build -- --define "DISCORD_WEBHOOK_URL='$DISCORD_WEBHOOK_URL'"
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
 
@@ -32,5 +32,5 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: "./sites/vincent.jeannin.ch/"
-          local-dir: "./dist/my-website/"
+          server-dir: './sites/vincent.jeannin.ch/'
+          local-dir: './dist/my-website/'

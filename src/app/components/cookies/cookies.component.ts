@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { Component, inject, linkedSignal } from '@angular/core';
+import { provideTranslocoScope, TranslocoPipe } from '@jsverse/transloco';
 
 import { CoreService } from '../../services/core.service';
 
@@ -8,40 +8,29 @@ import { CoreService } from '../../services/core.service';
   templateUrl: './cookies.component.html',
   styleUrl: './cookies.component.scss',
   providers: [provideTranslocoScope({ scope: 'cookies', alias: 'co' })],
+  imports: [TranslocoPipe],
 })
 export class CookiesComponent {
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                          PROPERTIES                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  private _isAccepted: boolean;
+  public readonly isAccepted = linkedSignal<boolean>(() =>
+    this._coreService.isCookiesAccepted(),
+  );
 
-  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
-  |*                        CONSTRUCTORS                         *|
-  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-
-  constructor(private readonly _coreService: CoreService) {
-    this._isAccepted = this._coreService.isCookiesAccepted;
-  }
+  private readonly _coreService = inject(CoreService);
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                           PUBLIC                            *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
   public acceptCookies(): void {
-    this._isAccepted = true;
+    this.isAccepted.set(true);
 
     // Delay to show the animation
     setTimeout(() => {
       this._coreService.acceptCookies();
     }, 1000);
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get isAccepted(): boolean {
-    return this._isAccepted;
   }
 }

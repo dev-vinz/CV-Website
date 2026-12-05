@@ -1,12 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 
+import { Language } from '../../../../models/language.model';
 import { CoreService } from '../../../../services/core.service';
-
-type Language = {
-  code: string;
-  name: string;
-};
 
 @Component({
   selector: 'app-lang-selector',
@@ -25,16 +22,44 @@ export class LangSelectorComponent implements OnInit {
   ];
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
+  |*                          PROPERTIES                         *|
+  \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+  public readonly languages = computed<Language[]>(() =>
+    this.LANGUAGES.filter((lang) =>
+      this._translocoService
+        .getAvailableLangs()
+        .map((l) => l.toString())
+        .includes(lang.code),
+    ),
+  );
+
+  public readonly isMany = computed<boolean>(() => this.languages().length > 1);
+
+  public readonly activeLang = computed<string>(
+    () =>
+      this.languages().find((lang) => lang.code === this._activeLangCode())
+        ?.name || '',
+  );
+
+  public readonly iconUrl = computed<string>(() =>
+    this.buildIconUrl(this._activeLangCode()),
+  );
+
+  private readonly _coreService = inject(CoreService);
+  private readonly _translocoService = inject(TranslocoService);
+
+  private readonly _activeLangCode = toSignal(
+    this._translocoService.langChanges$,
+    { initialValue: this._translocoService.getActiveLang() },
+  );
+
+  /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
   |*                        CONSTRUCTORS                         *|
   \* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
-  constructor(
-    private readonly _coreService: CoreService,
-    private readonly _translocoService: TranslocoService
-  ) {}
-
   public ngOnInit(): void {
-    this._translocoService.setActiveLang(this._coreService.preferredLanguage);
+    this._translocoService.setActiveLang(this._coreService.preferredLanguage());
   }
 
   /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\
@@ -46,33 +71,7 @@ export class LangSelectorComponent implements OnInit {
   }
 
   public changeLang(lang: string): void {
-    this._coreService.preferredLanguage = lang;
+    this._coreService.setPreferredLanguage(lang);
     this._translocoService.setActiveLang(lang);
-  }
-
-  /* * * * * * * * * * * * * * * *\
-  |*           GETTERS           *|
-  \* * * * * * * * * * * * * * * */
-
-  public get activeLang(): string {
-    const active = this._translocoService.getActiveLang();
-    return this.languages.find((lang) => lang.code === active)?.name || '';
-  }
-
-  public get iconUrl(): string {
-    return this.buildIconUrl(this._translocoService.getActiveLang());
-  }
-
-  public get isMany(): boolean {
-    return this.languages.length > 1;
-  }
-
-  public get languages(): Language[] {
-    return this.LANGUAGES.filter((lang) =>
-      this._translocoService
-        .getAvailableLangs()
-        .map((l) => l.toString())
-        .includes(lang.code)
-    );
   }
 }

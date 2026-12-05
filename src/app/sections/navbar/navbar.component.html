@@ -1,13 +1,13 @@
-<nav #navbar class="vj-navbar fixed-top">
+<nav class="vj-navbar fixed-top" [class.vj-scrolled]="isScrolled()">
   <div class="vj-container vj-navbar-container">
     <button class="vj-navbar-brand me-auto" (click)="scrollTo('home')">
       <img class="me-2" src="images/logo.webp" alt="Vincent Jeannin" />
       <div class="d-none d-sm-block">Vincent&nbsp;<span>Jeannin</span></div>
     </button>
     <button class="vj-toggler d-md-none" type="button" (click)="toggleMenu()">
-      <ng-icon [name]="menuIcon" size="1.5rem"></ng-icon>
+      <ng-icon [name]="menuIcon()" size="1.5rem" />
     </button>
-    <div class="vj-collapse" [class.vj-open]="isMenuOpen">
+    <div class="vj-collapse" [class.vj-open]="isMenuOpen()">
       <div class="vj-profile-box d-md-none">
         <img src="images/profile.webp" alt="Vincent Jeannin" />
       </div>
@@ -18,7 +18,7 @@
             [class.vj-active]="isActive('about')"
             (click)="scrollTo('about')"
           >
-            {{ "n.about" | transloco }}
+            {{ 'n.about' | transloco }}
           </button>
         </li>
         <li class="vj-nav-item">
@@ -27,7 +27,7 @@
             [class.vj-active]="isActive('projects')"
             (click)="scrollTo('projects')"
           >
-            {{ "n.projects" | transloco }}
+            {{ 'n.projects' | transloco }}
           </button>
         </li>
         <li class="vj-nav-item">
@@ -36,7 +36,7 @@
             [class.vj-active]="isActive('training')"
             (click)="scrollTo('training')"
           >
-            {{ "n.training" | transloco }}
+            {{ 'n.training' | transloco }}
           </button>
         </li>
         <li class="vj-nav-item">
@@ -45,11 +45,11 @@
             [class.vj-active]="isActive('contact')"
             (click)="scrollTo('contact')"
           >
-            {{ "n.contact" | transloco }}
+            {{ 'n.contact' | transloco }}
           </button>
         </li>
         <li class="vj-nav-item">
-          <app-lang-selector></app-lang-selector>
+          <app-lang-selector />
         </li>
       </ul>
     </div>
