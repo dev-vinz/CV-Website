@@ -10,7 +10,6 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.3.2",
     "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.2",
     "@angular/compiler": "^22.3.2",
@@ -26,7 +25,7 @@
     "animate.css": "^4.1.1",
     "bootstrap": "^5.3.3",
     "fireworks-js": "^2.10.8",
-    "moment": "^2.30.1",
+    "moment": "^2.31.0",
     "moment-timezone": "^0.5.46",
     "ngx-typed-js": "^2.1.1",
     "primeng": "^22.1.6",
@@ -34,19 +33,18 @@
     "tslib": "^2.8.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.2",
     "@angular/localize": "^22.3.2",
-    "@types/jasmine": "^5.1.4",
-    "istanbul-lib-instrument": "^6.0.3",
-    "jasmine-core": "^5.4.0",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "^6.0.3"
+    "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "lmdb": false,
+    "msgpackr-extract": false
   }
 }
